@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "demo",
+  "description": "Reconnaissance locale First Here : trois drones, douze secteurs explorables, trois indices dont un leurre.",
+  "grid": {
+    "rows": ["A", "B", "C", "D"],
+    "columns": [1, 2, 3, 4],
+    "cell_size_m": 10,
+    "coordinate_frame": "Repère local en mètres : origine au coin inférieur de A1, x croît avec les colonnes, y avec les rangées ; centres au sol, z = 0."
+  },
+  "sectors": [
+    {"id": "A1", "position_m": {"x": 5, "y": 5, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "A2", "position_m": {"x": 15, "y": 5, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "A3", "position_m": {"x": 25, "y": 5, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "A4", "position_m": {"x": 35, "y": 5, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "B1", "position_m": {"x": 5, "y": 15, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "B2", "position_m": {"x": 15, "y": 15, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "B3", "position_m": {"x": 25, "y": 15, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "B4", "position_m": {"x": 35, "y": 15, "z": 0}, "explorable": true, "visibility": "insufficient"},
+    {"id": "C1", "position_m": {"x": 5, "y": 25, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "C2", "position_m": {"x": 15, "y": 25, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "C3", "position_m": {"x": 25, "y": 25, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "C4", "position_m": {"x": 35, "y": 25, "z": 0}, "explorable": true, "visibility": "sufficient"},
+    {"id": "D1", "position_m": {"x": 5, "y": 35, "z": 0}, "explorable": false, "visibility": "sufficient"},
+    {"id": "D2", "position_m": {"x": 15, "y": 35, "z": 0}, "explorable": false, "visibility": "sufficient"},
+    {"id": "D3", "position_m": {"x": 25, "y": 35, "z": 0}, "explorable": false, "visibility": "sufficient"},
+    {"id": "D4", "position_m": {"x": 35, "y": 35, "z": 0}, "explorable": false, "visibility": "sufficient"}
+  ],
+  "clues": [
+    {"id": "clue-a2", "sector": "A2"},
+    {"id": "clue-b3", "sector": "B3"},
+    {"id": "clue-c4", "sector": "C4"}
+  ],
+  "ground_truth": {
+    "evaluation_only": true,
+    "clues": [
+      {"clue_id": "clue-a2", "is_decoy": false},
+      {"clue_id": "clue-b3", "is_decoy": true},
+      {"clue_id": "clue-c4", "is_decoy": false}
+    ]
+  }
+}

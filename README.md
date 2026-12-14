@@ -2,22 +2,22 @@
 
 Projet EFREI de reconnaissance après catastrophe : simulation de drones et
 détection de personnes par webcam, puis validation humaine des signalements.
-Ce dépôt prépare le scénario et le contrat ; les deux modules restent à développer.
+Le module webcam affiche les détections en direct. Le simulateur reste à développer.
 
 ## Installation sur Mac
 
-Installer Python 3.10 ou plus récent et Git, puis depuis la racine du dépôt :
+Avec Python 3.11 et Git installés, depuis la racine du dépôt :
 
 ```sh
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
 Le binôme simulation peut utiliser directement `python3`, sans dépendance externe.
 Pour la vision, autoriser l'accès caméra à l'application qui lance Python dans
-Réglages Système → Confidentialité et sécurité → Caméra. Les poids YOLO seront
-fournis localement ou téléchargés lors de l'implémentation ; ils sont ignorés par Git.
+Réglages Système → Confidentialité et sécurité → Caméra. YOLO télécharge les poids officiels au premier lancement si nécessaire.
+Les lancements suivants peuvent utiliser les poids locaux via `--model`.
 
 ## Commandes
 
@@ -28,16 +28,29 @@ python3 sim/mission.py --help
 python3 vision/webcam.py --help
 ```
 
-Commandes cibles pour les binômes :
+Démarrer la webcam depuis l’environnement activé :
+
+```sh
+python vision/webcam.py
+```
+
+YOLO26s encadre les personnes et ByteTrack suit chaque personne dans le champ.
+À chaque nouvelle entrée suivie, le programme sauvegarde le JPEG plein cadre dans
+`outputs/images/` et ajoute une ligne à `outputs/webcam.jsonl`. Une absence
+d’au moins une seconde réarme la piste. Une occultation prolongée peut générer
+un nouveau signalement. Appuyer sur **Q** ou **Échap** dans la fenêtre pour quitter.
+Pour régler la détection, utiliser `--camera`, `--confidence` ou `--absence-seconds`.
+Le calcul utilise MPS si disponible sur Mac, avec l’option `--device cpu` pour le processeur.
+
+Commandes cibles du simulateur :
 
 ```sh
 python3 sim/mission.py --scenario data/scenarios/demo.json --drones 3 --cycles 4
 python3 sim/mission.py --drones 1 --cycles 4
 python3 sim/mission.py --drones 1 --cycles 12
-python3 vision/webcam.py --camera 0 --model yolov8n.pt --confidence 0.5 --absence-seconds 1
 ```
 
-Actuellement, ces commandes cibles annoncent « non implémentée », retournent le
+Actuellement, les commandes du simulateur annoncent « non implémentée », retournent le
 code 2 et ne créent aucun fichier. Les arguments et leurs valeurs par défaut
 sont décrits par `--help`. Les chemins par défaut sont ancrés à la racine du dépôt ;
 les chemins fournis explicitement sont relatifs au dossier courant.

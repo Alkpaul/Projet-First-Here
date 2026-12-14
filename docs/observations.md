@@ -103,7 +103,7 @@ signalements comme mesure de couverture. Les journaux sont ajoutés sans effacer
 les exécutions précédentes ; pour les critères du jour, employer des fichiers de
 sortie neufs (ou des chemins distincts via les arguments).
 
-## Règles à implémenter par le binôme vision
+## Détection webcam
 
 Utiliser OpenCV pour la caméra et YOLO pour détecter les personnes uniquement.
 Le test du jour porte sur une personne : signaler sa première détection, conserver
@@ -112,4 +112,4 @@ continue d'au moins `--absence-seconds` (1 seconde par défaut). Le retour de la
 personne crée un nouvel `id` et un nouveau JPEG. Les frames successives pendant
 sa présence ne doivent pas créer de doublons. Résultat attendu sur des fichiers
 neufs : exactement deux lignes JSONL et deux JPEG, chacun référencé par sa ligne.
-La stratégie de suivi reste à implémenter par le binôme.
+Le module utilise ByteTrack et un délai d’absence propre à chaque piste. Une perte de suivi peut attribuer une nouvelle piste à une personne déjà vue.

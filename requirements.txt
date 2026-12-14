@@ -1,2 +1,9 @@
-opencv-python
-ultralytics
+# Vision First Here — versions testées sur Mac Apple Silicon avec Python 3.11.
+# Installation dans le venv : python -m pip install -r requirements.txt
+opencv-python==5.1.0.95
+torch==2.15.0
+ultralytics==8.4.238
+lap==0.5.14  # Association des détections pour ByteTrack.
+
+# Les poids yolo26s.pt sont téléchargés par Ultralytics au premier lancement.
+# La simulation utilise uniquement la bibliothèque standard.
